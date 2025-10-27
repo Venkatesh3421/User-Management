@@ -4,6 +4,7 @@ import DashboardHeader from "../components/DashboardHeader";
 import TableComponent from "../components/TableComponent";
 import CardComponent from "../components/CardComponent";
 import UserModal from "../components/UserModal";
+import { userList } from "../constants";
 
 interface User {
   id: number;
@@ -29,6 +30,9 @@ const UserList: React.FC = () => {
         if (data?.data) {
           setUsers(data?.data);
           setTotalPages(data?.total_pages);
+        } else { 
+          setUsers(userList.data);
+          setTotalPages(userList?.total_pages);
         }
       });
   }, [page]);
